@@ -1,0 +1,64 @@
+{
+  "model_terpilih": "HistGradientBoosting",
+  "representasi_fitur": "13 Fitur Mentah + CatBin",
+  "file_model": "model_histgradientboosting.joblib",
+  "ukuran_model_mb": 0.181,
+  "skema_kelas": "unweighted + constrained threshold tuning (OOF)",
+  "kriteria_ambang": "Max Recall @ Akurasi OOF >= 75.5%",
+  "target_akurasi_oof": 0.755,
+  "fitur": [
+    "Age",
+    "Sex",
+    "BMI",
+    "Smoker",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "GenHlth",
+    "PhysHlth",
+    "MentHlth",
+    "DiffWalk",
+    "HighBP"
+  ],
+  "fitur_numerik": [
+    "Age",
+    "BMI",
+    "GenHlth",
+    "PhysHlth",
+    "MentHlth"
+  ],
+  "fitur_biner": [
+    "Sex",
+    "Smoker",
+    "PhysActivity",
+    "Fruits",
+    "Veggies",
+    "HvyAlcoholConsump",
+    "DiffWalk",
+    "HighBP"
+  ],
+  "ambang_keputusan": 0.199954,
+  "parameter_terbaik": {
+    "clf__min_samples_leaf": 200,
+    "clf__max_leaf_nodes": 15,
+    "clf__max_depth": null,
+    "clf__learning_rate": 0.03,
+    "clf__l2_regularization": 0.0
+  },
+  "evaluasi_data_uji": {
+    "Ambang (OOF)": 0.2,
+    "ROC-AUC": 0.8094,
+    "PR-AUC": 0.4226,
+    "Brier Score": 0.1068,
+    "Log Loss": 0.3429,
+    "ECE": 0.0061,
+    "Akurasi": 0.7537,
+    "Recall": 0.6821,
+    "Specificity": 0.7667,
+    "Precision": 0.3455,
+    "F1": 0.4587,
+    "Balanced Acc": 0.7244
+  },
+  "versi_sklearn": "1.9.1"
+}

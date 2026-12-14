@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme {
+  /* MediCare+ Core Palette */
+  --color-primary: #0077B6;
+  --color-primary-hover: #006399;
+  --color-primary-active: #005280;
+  --color-primary-container: #F0F7FF;
+  --color-primary-container-high: #E0EFFF;
+
+  --color-secondary: #48CAE4;
+  --color-tertiary: #90E0EF;
+
+  --color-bg: #FAFCFF;
+  --color-surface: #FFFFFF;
+  --color-surface-low: #F8FAFC;
+
+  /* Text Roles (3-tier clinical neutral ramp, WCAG AA+) */
+  --color-ink: #0F172A;
+  --color-ink-secondary: #475569;
+  --color-ink-muted: #64748B;
+  --color-placeholder: #94A3B8;
+
+  /* Quiet Hairline Borders */
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Semantic Status Tokens */
+  --color-success: #059669;
+  --color-success-bg: #ECFDF5;
+  --color-success-border: #A7F3D0;
+  --color-success-ink: #065F46;
+
+  --color-warning: #D97706;
+  --color-warning-bg: #FFFBEB;
+  --color-warning-border: #FDE68A;
+  --color-warning-ink: #92400E;
+
+  --color-error: #DC2626;
+  --color-error-bg: #FEF2F2;
+  --color-error-border: #FECACA;
+  --color-error-ink: #991B1B;
+
+  --color-info: #0077B6;
+  --color-info-bg: #F0F7FF;
+  --color-info-border: #90E0EF;
+  --color-info-ink: #005280;
+
+  /* Typography Families */
+  --font-display: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-headline: "Figtree", system-ui, -apple-system, sans-serif;
+  --font-body: "Open Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Border Radius (MediCare+ 8px default) */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Elevation Shadows */
+  --shadow-subtle: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-medium: 0 4px 12px rgba(0, 0, 0, 0.07), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-large: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0, 0, 0, 0.04);
+  --shadow-overlay: 0 20px 48px rgba(0, 0, 0, 0.12), 0 8px 16px rgba(0, 0, 0, 0.06);
+  --shadow-tooltip: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  /* Motion Curves */
+  --ease-clinical: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-body);
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Browser Surfaces (Impeccable craft floor) */
+  ::selection {
+    background-color: var(--color-primary-container-high);
+    color: var(--color-primary-active);
+  }
+
+  input,
+  textarea,
+  select {
+    caret-color: var(--color-primary);
+  }
+
+  a {
+    text-underline-offset: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-headline);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  /* Custom subtle clinical scrollbars */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 9999px;
+    border: 2px solid var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-ink-muted);
+  }
+}
+
+/* MediCare+ High-Visibility Focus & Error Halos */
+.focus-clinical:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #FAFCFF, 0 0 0 4px #0077B6;
+}
+
+.error-halo {
+  border-color: #DC2626 !important;
+  box-shadow: 0 0 0 2px #FAFCFF, 0 0 0 4px #DC2626;
+}
+
+/* Tabular mono numbers for all clinical & model metrics */
+.num-mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Remove native browser dropdown caret cleanly across Chromium/Firefox/Safari */
+select.clinical-select {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  -moz-appearance: none !important;
+  background-image: none !important;
+}
+
+/* Subtle surface entrance animation */
+@keyframes clinicalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-surface-in {
+  animation: clinicalFadeIn 200ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
