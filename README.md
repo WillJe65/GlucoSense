@@ -6,6 +6,15 @@ Prototipe aplikasi web akademik dan pipeline *supervised machine learning* untuk
 
 ---
 
+## Anggota Kelompok
+
+| No | Nama | NIM |
+|---:|---|---|
+| 1 | Dzaky Pramadhani | `123140208` |
+| 2 | Reyhan Oktavian Putra | `123140202` |
+| 3 | Muhammad Piela Nugraha | `123140200` |
+| 4 | Muhammad Royhan Alfitra | `123140146` |
+
 ## Ringkasan Model & Evaluasi
 
 Eksperimen pemodelan lengkap terdokumentasi di [`notebook/modeling_3_algoritma.ipynb`](./notebook/modeling_3_algoritma.ipynb) pada **229.474 baris bersih** hasil deduplikasi (*split* 80:20 stratifikasi: 183.579 data latih, 45.895 data uji) dengan **13 fitur non-invasif**:
